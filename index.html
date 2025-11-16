@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>User Details Form</title>
+  <style>
+    :root{font-family:system-ui,Segoe UI,Roboto,Helvetica,Arial;--gap:12px}
+    body{display:flex;align-items:center;justify-content:center;padding:24px;background:#f6f7fb}
+    .card{background:#fff;padding:20px;border-radius:12px;box-shadow:0 6px 20px rgba(20,20,50,0.08);max-width:520px;width:100%}
+    h2{margin:0 0 12px 0;font-size:18px}
+    form{display:grid;gap:var(--gap)}
+    label{font-size:13px}
+    input[type="text"],input[type="email"],input[type="tel"],input[type="date"],textarea,select{
+      width:100%;padding:10px;border:1px solid #d6d9e6;border-radius:8px;font-size:14px;box-sizing:border-box;
+    }
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:var(--gap)}
+    .actions{display:flex;gap:8px;justify-content:flex-end}
+    button{padding:10px 14px;border-radius:8px;border:0;background:#0b69ff;color:#fff;font-weight:600;cursor:pointer}
+    button.secondary{background:#eef2ff;color:#0b69ff;border:1px solid #dfe8ff}
+    .note{font-size:12px;color:#555;margin-top:6px}
+    @media(max-width:520px){.row{grid-template-columns:1fr}}
+    .error{color:#b00020;font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Contact details</h2>
+    <form id="userForm" novalidate>
+      <div>
+        <label for="fullName">Full name</label>
+        <input id="fullName" name="full_name" type="text" required maxlength="100" />
+        <div class="error" id="nameErr"></div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label for="phone">Phone (10 digits)</label>
+          <input id="phone" name="phone" type="tel" inputmode="numeric" pattern="^[6-9]\d{9}$" placeholder="e.g. 9876543210" required />
+          <div class="error" id="phoneErr"></div>
+        </div>
+
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" required />
+          <div class="error" id="emailErr"></div>
+        </div>
+      </div>
+
+      <div>
+        <label for="dob">Date of birth</label>
+        <input id="dob" name="dob" type="date" />
+      </div>
+
+      <div>
+        <label for="role">Organization / Role</label>
+        <input id="role" name="role" type="text" />
+      </div>
+
+      <div>
+        <label for="address">Address (optional)</label>
+        <textarea id="address" name="address" rows="3"></textarea>
+      </div>
+
+      <label>
+        <input id="consent" name="consent" type="checkbox" />
+        I consent to be contacted regarding this request.
+      </label>
+
+      <div class="actions">
+        <button type="button" class="secondary" onclick="resetForm()">Reset</button>
+        <button type="submit">Submit</button>
+      </div>
+      <div class="note">We store only what’s needed. Phone pattern expects Indian 10-digit numbers (6–9 start).</div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('userForm');
+    const nameErr = document.getElementById('nameErr');
+    const phoneErr = document.getElementById('phoneErr');
+    const emailErr = document.getElementById('emailErr');
+
+    function validate() {
+      let ok = true;
+      nameErr.textContent = '';
+      phoneErr.textContent = '';
+      emailErr.textContent = '';
+
+      const name = form.full_name.value.trim();
+      if (!name) { nameErr.textContent = 'Name is required'; ok = false; }
+
+      const phone = form.phone.value.trim();
+      const phoneRe = /^[6-9]\d{9}$/;
+      if (!phoneRe.test(phone)) { phoneErr.textContent = 'Enter valid 10-digit phone'; ok = false; }
+
+      const email = form.email.value.trim();
+      const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRe.test(email)) { emailErr.textContent = 'Enter valid email'; ok = false; }
+
+      return ok;
+    }
+
+    form.addEventListener('submit', function(e){
+      e.preventDefault();
+      if (!validate()) return;
+      // Replace the following with actual submit logic (fetch / form action)
+      const data = Object.fromEntries(new FormData(form).entries());
+      console.log('Form data ready to send:', data);
+      alert('Saved — check console for payload.');
+      form.reset();
+    });
+
+    function resetForm(){
+      form.reset();
+      nameErr.textContent = phoneErr.textContent = emailErr.textContent = '';
+    }
+  </script>
+</body>
+</html>
